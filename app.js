@@ -214,7 +214,7 @@
   }
 
   // ========================================================================
-  // 5. МОДАЛЬНОЕ ОКНО ЗАЯВКИ (openModal / closeModal + Formspree)
+  // 5. МОДАЛЬНОЕ ОКНО ЗАЯВКИ (openModal / closeModal + Web3Forms)
   // ========================================================================
   function initModal() {
     const overlay = document.getElementById('modalOverlay') || document.getElementById('requestModal') || document.querySelector('.modal-overlay');
@@ -314,12 +314,15 @@
         const clientContact = contactField ? contactField.value.trim() : '';
         const clientTask = descField ? descField.value.trim() : '';
 
-        const formData = new FormData();
-        formData.append('name', clientName);
-        formData.append('contact', clientContact);
-        formData.append('topic', topicVal);
-        formData.append('message', clientTask);
-        formData.append('email', clientContact.includes('@') ? clientContact : 'noreply@proizv-kd.ru');
+        const payload = {
+          access_key: 'd329c283-33a6-4d23-875a-447b474f77fa',
+          subject: 'Новая заявка с сайта proizv-kd.ru: ' + topicVal,
+          from_name: 'Сайт proizv-kd.ru',
+          name: clientName,
+          contact: clientContact,
+          topic: topicVal,
+          message: clientTask
+        };
 
         if (submitBtn) {
           submitBtn.disabled = true;
@@ -327,16 +330,21 @@
         }
 
         try {
-          const response = await fetch('https://formspree.io', {
+          const response = await fetch('https://api.web3forms.com/submit', {
             method: 'POST',
-            body: formData,
-            headers: { 'Accept': 'application/json' }
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
           });
 
-          if (response.ok) {
+          const result = await response.json();
+
+          if (response.ok && result.success) {
             form.reset();
             if (topicInput) topicInput.value = topicVal;
-            showStatus('Спасибо! Заявка отправлена, свяжусь с вами в ближайшее время.', false);
+            showStatus('Спасибо! Заявка успешно отправлена. Свяжусь с вами в ближайшее время.', false);
             setTimeout(function () {
               hideStatus();
               window.closeModal();
