@@ -221,7 +221,6 @@
     const topicInput = document.getElementById('modalTopic') || document.getElementById('modalSubject');
     const topicLabel = document.getElementById('modalTopicLabel');
     const form = document.getElementById('requestForm') || (overlay ? overlay.querySelector('form') : null);
-    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
 
     let statusBox = null;
     if (form) {
@@ -315,9 +314,12 @@
         const clientContact = contactField ? contactField.value.trim() : '';
         const clientTask = descField ? descField.value.trim() : '';
 
-        const endpoint = (form.getAttribute('action') && form.getAttribute('action').indexOf('formspree.io') !== -1)
-          ? form.getAttribute('action')
-          : FORMSPREE_ENDPOINT;
+        const formData = new FormData();
+        formData.append('name', clientName);
+        formData.append('contact', clientContact);
+        formData.append('topic', topicVal);
+        formData.append('message', clientTask);
+        formData.append('email', clientContact.includes('@') ? clientContact : 'noreply@proizv-kd.ru');
 
         if (submitBtn) {
           submitBtn.disabled = true;
@@ -325,25 +327,16 @@
         }
 
         try {
-          const response = await fetch(endpoint, {
+          const response = await fetch('https://formspree.io', {
             method: 'POST',
-            headers: {
-              'Accept': 'application/json',
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              subject: topicVal,
-              name: clientName,
-              contact: clientContact,
-              task: clientTask,
-              _subject: 'Заявка с сайта proizv-kd.ru: ' + topicVal
-            })
+            body: formData,
+            headers: { 'Accept': 'application/json' }
           });
 
           if (response.ok) {
             form.reset();
             if (topicInput) topicInput.value = topicVal;
-            showStatus('Спасибо! Заявка успешно отправлена. Свяжусь с вами в ближайшее время.', false);
+            showStatus('Спасибо! Заявка отправлена, свяжусь с вами в ближайшее время.', false);
             setTimeout(function () {
               hideStatus();
               window.closeModal();
