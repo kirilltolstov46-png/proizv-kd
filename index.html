@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кирилл Толстов | Инженер-конструктор, КБ и САПР-автоматизация</title>
+  <meta name="description" content="Разработка КД по ЕСКД в КОМПАС-3D: 3D-модели, чертежи, развёртки DXF под лазер и листогиб, ведомости закупки в Excel и автоматизация КБ.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">
+        <span class="logo__mark">КТ</span>
+        <span><span class="logo__text-main">Кирилл Толстов</span><span class="logo__text-sep">|</span><span class="logo__text-sub">КБ и САПР-автоматизация</span></span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#portfolio" class="nav__link">Портфолио</a>
+        <a href="#docs" class="nav__link">Состав КД</a>
+        <a href="#automation" class="nav__link">Автоматизация КБ</a>
+        <a href="#about" class="nav__link">Об инженере</a>
+        <a href="#prices" class="nav__link">Цены</a>
+        <a href="#contacts" class="nav__link">Контакты</a>
+      </nav>
+      <div class="header__actions">
+        <button type="button" class="btn btn--primary btn--sm header__cta-desktop" onclick="openModal('Обсудить задачу')">Обсудить задачу</button>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#portfolio" class="mobile-menu__link">Портфолио</a>
+    <a href="#docs" class="mobile-menu__link">Состав КД</a>
+    <a href="#automation" class="mobile-menu__link">Автоматизация КБ</a>
+    <a href="#about" class="mobile-menu__link">Об инженере</a>
+    <a href="#prices" class="mobile-menu__link">Цены</a>
+    <a href="#contacts" class="mobile-menu__link">Контакты</a>
+    <button type="button" class="btn btn--primary btn--full" onclick="openModal('Обсудить задачу')">Обсудить задачу</button>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero__badge">ЕСКД • КОМПАС-3D • DXF под лазер и листогиб</div>
+        <h1 class="hero__title">Инженер-конструктор: разработка КД от металлокаркасов до промышленного оборудования</h1>
+        <p class="hero__subtitle">Проектирую изделия под реальное производство по фото, эскизам и ТЗ. Выпускаю полный пакет для цеха: 3D-модели, чертежи по ЕСКД, развертки DXF для лазера/гибки и ведомости закупки в Excel.</p>
+        <div class="hero__actions">
+          <button type="button" class="btn btn--primary btn--lg" onclick="openModal('Разработка КД')">Рассчитать разработку КД</button>
+          <a href="#portfolio" class="btn btn--outline btn--lg">Смотреть портфолио</a>
+        </div>
+        <div class="hero__triggers">
+          <div class="trigger-card">
+            <div class="trigger-card__head"><div class="trigger-card__icon">01</div><h2 class="trigger-card__title">Без ошибок в сопромате</h2></div>
+            <p class="trigger-card__text">Рассчитываю нагрузки, жёсткость рам, допуски, посадки и сварочные деформации до передачи проекта на участок.</p>
+          </div>
+          <div class="trigger-card">
+            <div class="trigger-card__head"><div class="trigger-card__icon">02</div><h2 class="trigger-card__title">Думаю как технолог</h2></div>
+            <p class="trigger-card__text">Закладываю реальные радиусы гиба под пуансоны цеха, удобство сборки и рациональный раскрой листового металла.</p>
+          </div>
+          <div class="trigger-card">
+            <div class="trigger-card__head"><div class="trigger-card__icon">03</div><h2 class="trigger-card__title">Соблюдаю сроки и точность</h2></div>
+            <p class="trigger-card__text">Сдаю проверенную документацию с первого раза — с выверенными развёртками DXF и ведомостями закупки.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="section section--white">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Выполненные проекты</span>
+          <h2 class="section-title">Портфолио конструкторских разработок</h2>
+          <p class="section-subtitle">Примеры изделий и промышленных линий, спроектированных и запущенных в серийное и единичное производство.</p>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Фильтр проектов">
+          <button type="button" class="filter-btn active" data-filter="all">Все проекты</button>
+          <button type="button" class="filter-btn" data-filter="prom">Промоборудование</button>
+          <button type="button" class="filter-btn" data-filter="safe">Сейфы</button>
+          <button type="button" class="filter-btn" data-filter="telecom">Телеком-шкафы</button>
+          <button type="button" class="filter-btn" data-filter="archive">Архивные системы</button>
+          <button type="button" class="filter-btn" data-filter="transform">Трансформаторы</button>
+          <button type="button" class="filter-btn" data-filter="horeca">HoReCa</button>
+          <button type="button" class="filter-btn" data-filter="school">Школьная мебель</button>
+          <button type="button" class="filter-btn" data-filter="home">Для дома</button>
+        </div>
+        <div id="portfolioGrid" class="portfolio-grid"></div>
+      </div>
+    </section>
+
+    <section id="docs" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Результат работы</span>
+          <h2 class="section-title">Состав комплекта конструкторской документации</h2>
+          <p class="section-subtitle">Каждый проект проходит сквозной контроль и передаётся в формате, готовом к немедленному запуску в работу.</p>
+        </div>
+        <div class="tabs-nav" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="tab-3d">3D-модель и рендер</button>
+          <button type="button" class="tab-btn" data-tab="tab-eskd">Чертежи ЕСКД</button>
+          <button type="button" class="tab-btn" data-tab="tab-cnc">Файлы ЧПУ DXF/STEP</button>
+          <button type="button" class="tab-btn" data-tab="tab-bom">Ведомость закупки в Excel</button>
+        </div>
+        <div class="tab-panel active" id="tab-3d"><div class="doc-card"><div><span class="doc-card__badge">.M3D / .A3D / PNG</span><h3 class="doc-card__title">Параметрическая 3D-сборка и визуализация</h3><p class="doc-card__text">Полноценная твердотельная модель в КОМПАС-3D с проверкой собираемости узлов, зазоров и кинематики подвижных частей, а также фотореалистичный рендер для согласования с заказчиком.</p></div><div class="doc-card__preview"><img src="img/doc-3d.jpg" alt="3D-сборка и рендер в КОМПАС-3D" class="js-lightbox-img" style="width: 100%; height: 100%; max-height: 280px; object-fit: contain; border-radius: 8px; cursor: zoom-in;" onclick="if(typeof openLightbox==='function'){openLightbox(this.src,this.alt)}else if(typeof openImageModal==='function'){openImageModal(this.src,this.alt)}else{window.open(this.src,'_blank')}"></div></div></div>
+        <div class="tab-panel" id="tab-eskd"><div class="doc-card"><div><span class="doc-card__badge">.CDW / .SPW / PDF</span><h3 class="doc-card__title">Сборочные чертежи, деталировка и спецификации</h3><p class="doc-card__text">Оформление строго по ГОСТ и ЕСКД: сборочные чертежи с позициями, чертежи деталей с допусками и шероховатостями, схемы гибки, карты сварки и сшитый многостраничный PDF.</p></div><div class="doc-card__preview"><img src="img/doc-eskd.jpg" alt="Сборочный чертёж по ЕСКД" class="js-lightbox-img" style="width: 100%; height: 100%; max-height: 280px; object-fit: contain; border-radius: 8px; cursor: zoom-in;" onclick="if(typeof openLightbox==='function'){openLightbox(this.src,this.alt)}else if(typeof openImageModal==='function'){openImageModal(this.src,this.alt)}else{window.open(this.src,'_blank')}"></div></div></div>
+        <div class="tab-panel" id="tab-cnc"><div class="doc-card"><div><span class="doc-card__badge">.DXF (1:1) / .STEP</span><h3 class="doc-card__title">Развёртки для лазерной резки и модели для ЧПУ</h3><p class="doc-card__text">Чистые замкнутые контуры DXF в масштабе 1:1 без наложений линий, сгруппированные по папкам толщин и марок металла, с учётом реального коэффициента нейтрального слоя (K-фактора).</p></div><div class="doc-card__preview"><img src="img/doc-dxf.jpg" alt="Готовые развёртки DXF под ЧПУ с количеством" class="js-lightbox-img" style="width: 100%; height: 100%; max-height: 280px; object-fit: contain; border-radius: 8px; cursor: zoom-in;" onclick="if(typeof openLightbox==='function'){openLightbox(this.src,this.alt)}else if(typeof openImageModal==='function'){openImageModal(this.src,this.alt)}else{window.open(this.src,'_blank')}"></div></div></div>
+        <div class="tab-panel" id="tab-bom"><div class="doc-card"><div><span class="doc-card__badge">.XLSX (Автосводка)</span><h3 class="doc-card__title">Сводная ведомость материалов и покупных изделий</h3><p class="doc-card__text">Автоматически сформированная таблица в Excel: масса и площадь листового проката, метраж профильных труб, точный перечень метизов, подшипников, приводов и фурнитуры для снабжения.</p></div><div class="doc-card__preview"><img src="img/doc-excel.jpg" alt="Ведомость закупки металла и комплектующих в Excel" class="js-lightbox-img" style="width: 100%; height: 100%; max-height: 280px; object-fit: contain; border-radius: 8px; cursor: zoom-in;" onclick="if(typeof openLightbox==='function'){openLightbox(this.src,this.alt)}else if(typeof openImageModal==='function'){openImageModal(this.src,this.alt)}else{window.open(this.src,'_blank')}"></div></div></div>
+      </div>
+    </section>
+
+    <section id="automation" class="section section--white">
+      <div class="container">
+        <div class="auto-box">
+          <span class="section-eyebrow">Собственная разработка для КОМПАС-3D</span>
+          <h2 class="section-title">Автоматизация КБ и ПО «КД-Комплект»</h2>
+          <p class="section-subtitle">Внедряю программные инструменты на базе KOMPAS API и Python, которые берут на себя рутину выпуска документации и исключают человеческий фактор перед запуском в цех.</p>
+          <div class="auto-grid">
+            <article class="auto-card"><div class="auto-card__metric">20 мин вместо 2 ч</div><h3 class="auto-card__title">Основа КД-Комплект</h3><p class="auto-card__text">Автоматическая сборка полного комплекта КД программой без участия человека: сшивка PDF, выгрузка DXF по папкам толщин, ведомость в Excel, минимум ошибок.</p></article>
+            <article class="auto-card"><div class="auto-card__metric">Контроль неточностей</div><h3 class="auto-card__title">Модуль Эксперт</h3><p class="auto-card__text">Проверка толщин, радиусов гиба под базу пуансонов листогиба, дат актуальности PDF/DXF и масштаба 1:1; подсвечивает проблемные места в деталях до передачи в цех.</p></article>
+            <article class="auto-card"><div class="auto-card__metric">KOMPAS API + Excel</div><h3 class="auto-card__title">Под задачи КБ</h3><p class="auto-card__text">Разработка индивидуальных макросов и утилит под КОМПАС-3D и Excel: пакетное переименование, заполнение штампов, генерация спецификаций и отчётов под стандарты вашего предприятия.</p></article>
+          </div>
+          <button type="button" class="btn btn--primary" onclick="openModal('Автоматизация КБ / ПО КД-Комплект')">Заказать внедрение или демонстрацию</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Квалификация и аудит</span>
+          <h2 class="section-title">Об инженере и аудит чужих чертежей</h2>
+          <p class="section-subtitle">Высшее профильное образование: АлтГТУ им. И.И. Ползунова (направление «Машиностроение») и более 6 лет непрерывной практики в проектировании и организации работы КБ.</p>
+        </div>
+        <div class="about-grid">
+          <aside class="about-photo">
+            <div class="about-photo__frame"><img src="img/engineer.jpg" alt="Инженер-конструктор Кирилл Толстов"></div>
+            <div class="about-photo__caption">Кирилл Толстов</div>
+            <div class="about-photo__role">Инженер-конструктор • Разработчик САПР</div>
+            <div class="auto-card" style="margin-top: 16px;">
+              <h3 class="auto-card__title">Аудит чужих чертежей</h3>
+              <p class="auto-card__text">Проверю готовую КД и DXF перед резкой: найду ошибки в развёртках, пересечения узлов, несоответствие пуансонам и неточности в ведомостях.</p>
+            </div>
+          </aside>
+          <div class="about-content">
+            <h3 class="doc-card__title">5 ступеней профессионального развития</h3>
+            <ul class="check-list">
+              <li><strong>1. База стандартов и документооборота:</strong> работа с массивом КД, паспортами изделий, извещениями об изменениях и стандартами ЕСКД.</li>
+              <li><strong>2. Проектирование деталей и узлов с нуля:</strong> разработка сборочных единиц под руководством главного конструктора, расчёт допусков и посадок, ревизии.</li>
+              <li><strong>3. Самостоятельная разработка пристаночного оборудования:</strong> рольганги, транспортёры, сепараторы, стойка заправки баллонов, линейка насосов 28/18; сварные рамы с учётом усадки, пружинные узлы и авторский надзор в цехе.</li>
+              <li><strong>4. Ведущий конструктор комплексов:</strong> проектирование линии фрезерно-брусующего станка целиком и дистанционная сдача линий в цех без выезда на завод (транспортёр с сепаратором, пневморольганг).</li>
+              <li><strong>5. Построение систем КД с нуля:</strong> единая структура, матрица кодировки (30 серий × 300 разновидностей до 9 000 исполнений), техкарты для конструкторов, унификация серий (160 видов изделий, серия 130 сейфов), поток 350–400 проектов/год, подбор и адаптация конструкторов (~100 кандидатов), глубокая проработка нестандартных ТЗ под замеры и инструменты автоматизации КОМПАС-3D (Python / KOMPAS API).</li>
+            </ul>
+            <p class="doc-card__text" style="margin-top: 16px; padding: 14px; background: var(--bg-subtle); border-radius: var(--radius-sm);"><strong>Проверка практикой:</strong> спроектировал в 3D и построил своими руками дом 108 м² и гараж строго по собственным чертежам — лучшая проверка того, как проектная документация ведёт себя при реальной сборке без права на ошибку.</p>
+            <div class="about-stats" style="grid-template-columns: repeat(4, 1fr);">
+              <div><div class="about-stat__num">6+ лет</div><div class="about-stat__desc">практики</div></div>
+              <div><div class="about-stat__num">350–400</div><div class="about-stat__desc">комплектов КД в год</div></div>
+              <div><div class="about-stat__num">до 9 000</div><div class="about-stat__desc">исполнений в матрице</div></div>
+              <div><div class="about-stat__num">100%</div><div class="about-stat__desc">дистанционная сдача линий</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="prices" class="section section--white">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Стоимость и форматы работы</span>
+          <h2 class="section-title">Цены на разработку и аудит КД</h2>
+          <p class="section-subtitle">Ориентировочная стоимость и сроки зависят от сложности изделия и полноты исходных данных. Пришлите фото, эскиз или ТЗ — оценю задачу и согласую условия до старта работ.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div>
+              <h3 class="price-card__title">Аудит чужих чертежей и DXF</h3>
+              <p class="price-card__desc">Независимая проверка документации перед запуском в цех.</p>
+              <div class="price-card__cost">от 3 000 ₽</div>
+              <ul class="check-list"><li>Сверка развёрток DXF с чертежами и базой пуансонов</li><li>Поиск коллизий в 3D-сборке и ошибок в допусках</li><li>Проверка ведомости закупки и спецификации</li></ul>
+            </div>
+            <button type="button" class="btn btn--outline btn--full" onclick="openModal('Аудит чужих чертежей и DXF')">Заказать аудит</button>
+          </article>
+          <article class="price-card price-card--featured">
+            <span class="price-card__badge">Основной формат</span>
+            <div>
+              <h3 class="price-card__title">Разработка КД под ключ</h3>
+              <p class="price-card__desc">Полный пакет документации для производства.</p>
+              <div class="price-card__cost">от 2 000 ₽ <span>/ изделие</span></div>
+              <ul class="check-list"><li>Простые детали и металлокаркасы — от 2 000 ₽</li><li>Сложное листовое моделирование, сейфы, шкафы — от 10 000 ₽</li><li>Промышленное оборудование, станки, транспортёры — от 25 000–30 000 ₽</li><li>Полный пакет: 3D, ЕСКД, DXF, Excel</li></ul>
+            </div>
+            <button type="button" class="btn btn--primary btn--full" onclick="openModal('Разработка КД под ключ')">Рассчитать проект</button>
+          </article>
+          <article class="price-card">
+            <div>
+              <h3 class="price-card__title">Серийная линейка / Структура КД</h3>
+              <p class="price-card__desc">Системная организация КД для серийных производств.</p>
+              <div class="price-card__cost">от 25 000 ₽</div>
+              <ul class="check-list"><li>Структура ведения КД на серию</li><li>Заранее проработанная унификация деталей и узлов</li><li>Техкарта и регламент для конструкторов отдела</li><li>Развёртки с учётом минимальных отходов металла</li></ul>
+            </div>
+            <button type="button" class="btn btn--outline btn--full" onclick="openModal('Серийная линейка / Структура КД')">Обсудить серию</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Связь</span>
+          <h2 class="section-title">Контакты для отправки ТЗ и эскизов</h2>
+          <p class="section-subtitle">Работаю дистанционно с производствами по всей России и СНГ. Оперативно отвечаю в мессенджерах и по почте.</p>
+        </div>
+        <div class="contacts-grid">
+          <a href="tel:+79836042550" class="contact-card"><div class="contact-card__label">Телефон / Telegram / WhatsApp</div><div class="contact-card__value">+7 (983) 604-25-50</div><div class="contact-card__note">Звонки и мессенджеры для быстрого согласования</div></a>
+          <a href="mailto:tolstov_1998@bk.ru" class="contact-card"><div class="contact-card__label">Электронная почта</div><div class="contact-card__value">tolstov_1998@bk.ru</div><div class="contact-card__note">Для отправки ТЗ, фото, чертежей и 3D-моделей</div></a>
+          <div class="contact-card"><div class="contact-card__label">Локация и формат</div><div class="contact-card__value">г. Барнаул</div><div class="contact-card__note">Удалённая работа с цехами и КБ по всей РФ</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>Кирилл Толстов — Инженер-конструктор • Разработка КД и автоматизация КОМПАС-3D</div>
+      <div class="footer__copy">© proizv-kd.ru</div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="requestModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal__close" id="modalClose" aria-label="Закрыть">×</button>
+      <h3 class="modal__title" id="modalTitle">Обсудить задачу</h3>
+      <p class="modal__subtitle">Оставьте контакты и кратко опишите изделие — свяжусь для оценки сроков и стоимости.</p>
+      <form id="requestForm">
+        <input type="hidden" id="modalSubject" name="subject" value="Обсудить задачу">
+        <div class="form-group"><label class="form-label" for="clientName">Ваше имя</label><input type="text" id="clientName" name="name" class="form-control" placeholder="Иван Петров" required></div>
+        <div class="form-group"><label class="form-label" for="clientContact">Телефон, Telegram или Email</label><input type="text" id="clientContact" name="contact" class="form-control" placeholder="+7 (999) 000-00-00 или @username" required></div>
+        <div class="form-group"><label class="form-label" for="clientTask">Описание задачи</label><textarea id="clientTask" name="task" class="form-control" placeholder="Например: разработать КД и DXF на шкаф управления по эскизу"></textarea></div>
+        <button type="submit" class="btn btn--primary btn--full">Отправить заявку</button>
+        <p class="form-note">Или напишите напрямую: +7 (983) 604-25-50 • tolstov_1998@bk.ru</p>
+      </form>
+    </div>
+  </div>
+
+  <script src="projects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
