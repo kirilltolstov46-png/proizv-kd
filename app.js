@@ -214,18 +214,56 @@
   }
 
   // ========================================================================
-  // 5. МОДАЛЬНОЕ ОКНО ЗАЯВКИ (openModal / closeModal + mailto:tolstov_1998@bk.ru)
+  // 5. МОДАЛЬНОЕ ОКНО ЗАЯВКИ (openModal / closeModal + Formspree)
   // ========================================================================
   function initModal() {
     const overlay = document.getElementById('modalOverlay') || document.getElementById('requestModal') || document.querySelector('.modal-overlay');
     const topicInput = document.getElementById('modalTopic') || document.getElementById('modalSubject');
     const topicLabel = document.getElementById('modalTopicLabel');
     const form = document.getElementById('requestForm') || (overlay ? overlay.querySelector('form') : null);
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+
+    let statusBox = null;
+    if (form) {
+      statusBox = document.createElement('div');
+      statusBox.id = 'formStatusMessage';
+      statusBox.setAttribute('role', 'status');
+      statusBox.setAttribute('aria-live', 'polite');
+      statusBox.style.display = 'none';
+      form.appendChild(statusBox);
+    }
+
+    function hideStatus() {
+      if (!statusBox) return;
+      statusBox.style.display = 'none';
+      statusBox.textContent = '';
+    }
+
+    function showStatus(text, isError) {
+      if (!statusBox) return;
+      statusBox.textContent = text;
+      statusBox.style.display = 'block';
+      statusBox.style.marginTop = '12px';
+      statusBox.style.padding = '12px 14px';
+      statusBox.style.borderRadius = '8px';
+      statusBox.style.fontSize = '14px';
+      statusBox.style.lineHeight = '1.45';
+      if (isError) {
+        statusBox.style.backgroundColor = '#FEF2F2';
+        statusBox.style.border = '1px solid #FECACA';
+        statusBox.style.color = '#991B1B';
+      } else {
+        statusBox.style.backgroundColor = '#ECFDF5';
+        statusBox.style.border = '1px solid #A7F3D0';
+        statusBox.style.color = '#065F46';
+      }
+    }
 
     window.openModal = function (topic) {
       const selectedTopic = topic || 'Обсудить задачу';
       if (topicInput) topicInput.value = selectedTopic;
       if (topicLabel) topicLabel.textContent = selectedTopic;
+      hideStatus();
 
       if (overlay) {
         overlay.classList.add('active', 'is-open');
@@ -261,8 +299,12 @@
     });
 
     if (form) {
-      form.addEventListener('submit', function (e) {
+      form.addEventListener('submit', async function (e) {
         e.preventDefault();
+        hideStatus();
+
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalBtnText = submitBtn ? submitBtn.textContent : 'Отправить заявку';
 
         const topicVal = (topicInput && topicInput.value.trim()) || 'Заявка с сайта proizv-kd.ru';
         const nameField = form.querySelector('[name="name"]') || document.getElementById('clientName');
@@ -273,20 +315,50 @@
         const clientContact = contactField ? contactField.value.trim() : '';
         const clientTask = descField ? descField.value.trim() : '';
 
-        const subject = encodeURIComponent('Заявка с сайта proizv-kd.ru: ' + topicVal);
-        const bodyLines = [
-          'Тема обращения: ' + topicVal,
-          clientName ? 'Имя / Компания: ' + clientName : '',
-          clientContact ? 'Контакт для связи (телефон / Telegram / почта): ' + clientContact : '',
-          clientTask ? '\nОписание задачи:\n' + clientTask : ''
-        ].filter(Boolean).join('\n');
+        const endpoint = (form.getAttribute('action') && form.getAttribute('action').indexOf('formspree.io') !== -1)
+          ? form.getAttribute('action')
+          : FORMSPREE_ENDPOINT;
 
-        const mailtoUrl = 'mailto:tolstov_1998@bk.ru?subject=' + subject + '&body=' + encodeURIComponent(bodyLines);
-        window.location.href = mailtoUrl;
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Отправка...';
+        }
 
-        setTimeout(function () {
-          window.closeModal();
-        }, 300);
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Accept': 'application/json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              subject: topicVal,
+              name: clientName,
+              contact: clientContact,
+              task: clientTask,
+              _subject: 'Заявка с сайта proizv-kd.ru: ' + topicVal
+            })
+          });
+
+          if (response.ok) {
+            form.reset();
+            if (topicInput) topicInput.value = topicVal;
+            showStatus('Спасибо! Заявка успешно отправлена. Свяжусь с вами в ближайшее время.', false);
+            setTimeout(function () {
+              hideStatus();
+              window.closeModal();
+            }, 2500);
+          } else {
+            showStatus('Не удалось отправить заявку через форму. Пожалуйста, свяжитесь напрямую: +7 (983) 604-25-50 или tolstov_1998@bk.ru', true);
+          }
+        } catch (err) {
+          showStatus('Ошибка сети при отправке заявки. Пожалуйста, свяжитесь напрямую: +7 (983) 604-25-50 или tolstov_1998@bk.ru', true);
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalBtnText;
+          }
+        }
       });
     }
   }
