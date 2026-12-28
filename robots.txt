@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://proizv-kd.ru/sitemap.xml
